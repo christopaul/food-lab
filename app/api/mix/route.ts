@@ -1,9 +1,6 @@
 import OpenAI from "openai";
 import { NextRequest, NextResponse } from "next/server";
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
 
 const SYSTEM_PROMPT = `You are a certified nutritionist and food scientist with deep knowledge of Ayurvedic, Japanese, Mediterranean, and global culinary traditions. You analyse food combinations for bioavailability, digestive synergy, and nutritional interaction at a biochemical level.
 
@@ -84,6 +81,9 @@ Return ONLY this JSON structure — no markdown fences, no extra keys, no prose:
 
 export async function POST(req: NextRequest) {
   try {
+    const client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
     const { ingredients, health_goal } = await req.json();
 
     if (!ingredients || !Array.isArray(ingredients) || ingredients.length < 2) {
